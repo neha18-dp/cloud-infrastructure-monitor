@@ -1,4 +1,4 @@
-
+import socket
 import streamlit as st
 import pandas as pd
 import plotly.express as px
@@ -43,6 +43,34 @@ if df.empty:
     st.warning("No monitoring records found in DynamoDB.")
     st.stop()
 
+# ---------------- SERVER FILTER ----------------
+
+local_server_id = socket.gethostname()
+
+view_mode = st.sidebar.radio(
+    "Monitoring View",
+    [
+        "This machine only",
+        "All recorded servers"
+    ],
+    index=0
+)
+
+if view_mode == "This machine only":
+    df = df[df["server_id"] == local_server_id].copy()
+
+    if df.empty:
+        st.warning(
+            f"No monitoring records found for {local_server_id}."
+        )
+        st.stop()
+
+else:
+    st.info(
+        "Showing all recorded server IDs. "
+        "This includes historical test records, not necessarily "
+        "currently active servers."
+    )
 
 # Latest record for each logical server
 df = df.sort_values("timestamp")

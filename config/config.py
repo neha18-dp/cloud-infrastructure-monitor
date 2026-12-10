@@ -1,7 +1,3 @@
-# List of servers supported by the monitoring system
+import socket
 
-SERVERS = [
-    "web-server-01",
-    "db-server-01",
-    "app-server-01"
-]
+SERVER_ID = socket.gethostname()
