@@ -84,12 +84,31 @@ import pytest
 @pytest.mark.parametrize(
     "metrics",
     [
+        # Missing metrics
         {"memory_usage": 50, "disk_usage": 60},
+        {"cpu_usage": 50, "disk_usage": 60},
+        {"cpu_usage": 50, "memory_usage": 60},
+
+        # Invalid CPU values
         {"cpu_usage": None, "memory_usage": 50, "disk_usage": 60},
         {"cpu_usage": "90", "memory_usage": 50, "disk_usage": 60},
         {"cpu_usage": -1, "memory_usage": 50, "disk_usage": 60},
         {"cpu_usage": 101, "memory_usage": 50, "disk_usage": 60},
         {"cpu_usage": True, "memory_usage": 50, "disk_usage": 60},
+
+        # Invalid memory values
+        {"cpu_usage": 50, "memory_usage": None, "disk_usage": 60},
+        {"cpu_usage": 50, "memory_usage": "90", "disk_usage": 60},
+        {"cpu_usage": 50, "memory_usage": -1, "disk_usage": 60},
+        {"cpu_usage": 50, "memory_usage": 101, "disk_usage": 60},
+        {"cpu_usage": 50, "memory_usage": True, "disk_usage": 60},
+
+        # Invalid disk values
+        {"cpu_usage": 50, "memory_usage": 60, "disk_usage": None},
+        {"cpu_usage": 50, "memory_usage": 60, "disk_usage": "90"},
+        {"cpu_usage": 50, "memory_usage": 60, "disk_usage": -1},
+        {"cpu_usage": 50, "memory_usage": 60, "disk_usage": 101},
+        {"cpu_usage": 50, "memory_usage": 60, "disk_usage": True},
     ],
 )
 def test_invalid_metrics_raise_value_error(metrics):
